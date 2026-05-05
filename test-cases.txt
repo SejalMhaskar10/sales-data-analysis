@@ -1,0 +1,14 @@
+Test Case 1: Data Integrity
+# Test: Verify Total_Sales calculation
+calculation_check = (df['Total_Sales'] != df['Quantity'] * df['Price']).sum()
+# Result: 0 mismatches found - PASSED
+
+Test Case 2: Missing Values
+# Test: Check for null values
+missing_values = df.isnull().sum()
+# Result: All columns have 0 missing values - PASSED
+
+Test Case 3: Business Logic
+# Test: Ensure no negative sales
+invalid_sales = (df['Total_Sales'] < 0).sum()
+# Result: 0 negative sales - PASSED
